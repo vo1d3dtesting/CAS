@@ -3,9 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Capece Auto Sales and Service</title>
+    <title>Capece Auto Sales and Service | Certified Pre-Owned & Master Service</title>
+    <meta name="description" content="Capece Auto Sales and Service — Hand-selected luxury, performance, and electric vehicles backed by a 175-point certified inspection, transparent pricing, and full-service automotive repair.">
+    
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Capece Auto Sales and Service">
+    <meta property="og:description" content="Precision engineered vehicles, transparent upfront pricing, flexible financing, and certified master service.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M16 40a16 16 0 1 1 32 0' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M32 40l9-11' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='40' r='4' fill='%23ffffff'/%3E%3C/svg%3E">
+
     <!-- Tailwind CSS CDN -->
-    <script src="https://www.CapeceAuto.com"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +47,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
 
-    <!-- Toast Notification Container (Replaces alert()) -->
+    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
 
     <!-- Navigation Bar -->
@@ -57,6 +68,7 @@
                 <!-- Desktop Nav Links -->
                 <nav class="hidden lg:flex items-center gap-8">
                     <a href="#inventory" class="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors">Inventory</a>
+                    <a href="#service" class="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors">Service Center</a>
                     <a href="#financing" class="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors">Financing</a>
                     <a href="#sell-trade" class="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors">Sell / Trade-In</a>
                     <a href="#about" class="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors">About</a>
@@ -64,10 +76,10 @@
                 </nav>
 
                 <!-- CTA & Mobile Toggle -->
-                <div class="flex items-center gap-4">
-                    <button onclick="openTestDriveModal()" class="hidden sm:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                <div class="flex items-center gap-3">
+                    <button onclick="openAppointmentModal('Test Drive')" class="hidden sm:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer">
                         <i class="fa-regular fa-calendar-check"></i>
-                        <span>Schedule Test Drive</span>
+                        <span>Schedule Visit</span>
                     </button>
                     <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
                         <i class="fa-solid fa-bars text-xl"></i>
@@ -79,14 +91,15 @@
         <!-- Mobile Navigation Drawer -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-xl">
             <a href="#inventory" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Inventory</a>
+            <a href="#service" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Service Center</a>
             <a href="#financing" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Financing</a>
             <a href="#sell-trade" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Sell / Trade-In</a>
             <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">About</a>
             <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Contact</a>
             <div class="pt-2">
-                <button onclick="openTestDriveModal()" class="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-3.5 rounded-xl shadow-md">
+                <button onclick="openAppointmentModal('Test Drive')" class="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-3.5 rounded-xl shadow-md">
                     <i class="fa-regular fa-calendar-check"></i>
-                    <span>Schedule Test Drive</span>
+                    <span>Schedule Visit</span>
                 </button>
             </div>
         </div>
@@ -94,11 +107,10 @@
 
     <!-- Hero Section -->
     <section class="relative bg-slate-950 text-white overflow-hidden">
-        <!-- Background Vehicle Image with Gradient Overlay -->
         <div class="absolute inset-0 z-0">
             <img 
                 src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=2000&q=80" 
-                onerror="this.src='https://placehold.co/1920x1080/0f172a/3b82f6?text=Capece Auto'"
+                onerror="this.src='https://placehold.co/1920x1080/0f172a/3b82f6?text=Capece+Auto+Sales+and+Service'"
                 alt="Luxury Sports Coupe in Showroom" 
                 class="w-full h-full object-cover object-center opacity-55 scale-105"
             >
@@ -110,7 +122,7 @@
             <div class="max-w-3xl">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold uppercase tracking-wider mb-6">
                     <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
-                    2026 Winter Showcase Now Live
+                    Certified Sales & Master Service Facility
                 </div>
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
                     Precision Engineered.<br>
@@ -127,12 +139,11 @@
                     <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
                         <i class="fa-solid fa-magnifying-glass text-blue-600"></i> Quick Inventory Search
                     </h2>
-                    <button id="reset-filters-btn" class="text-xs font-semibold text-blue-600 hover:text-blue-800 hidden">
+                    <button type="button" id="reset-filters-btn" onclick="resetAllFilters()" class="text-xs font-semibold text-blue-600 hover:text-blue-800 hidden cursor-pointer">
                         Reset Filters
                     </button>
                 </div>
                 <form id="hero-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                    <!-- Make -->
                     <div>
                         <label for="search-make" class="block text-xs font-bold text-slate-600 mb-1.5">Make</label>
                         <select id="search-make" class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
@@ -145,12 +156,10 @@
                             <option value="Rivian">Rivian</option>
                         </select>
                     </div>
-                    <!-- Model -->
                     <div>
                         <label for="search-model" class="block text-xs font-bold text-slate-600 mb-1.5">Model / Keyword</label>
                         <input type="text" id="search-model" placeholder="e.g. 911, M3, Taycan..." class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600">
                     </div>
-                    <!-- Max Price -->
                     <div>
                         <label for="search-price" class="block text-xs font-bold text-slate-600 mb-1.5">Max Price</label>
                         <select id="search-price" class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
@@ -161,7 +170,6 @@
                             <option value="150000">Up to $150,000</option>
                         </select>
                     </div>
-                    <!-- Body Type -->
                     <div>
                         <label for="search-body" class="block text-xs font-bold text-slate-600 mb-1.5">Body Type</label>
                         <select id="search-body" class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
@@ -172,7 +180,6 @@
                             <option value="Electric">Electric</option>
                         </select>
                     </div>
-                    <!-- Submit Button -->
                     <div class="flex items-end">
                         <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
                             <span>Search Vehicles</span>
@@ -224,9 +231,7 @@
         </div>
 
         <!-- Inventory Grid -->
-        <div id="inventory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Vehicle Cards dynamically injected via JS -->
-        </div>
+        <div id="inventory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
 
         <!-- Empty Search State -->
         <div id="no-results" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
@@ -241,14 +246,38 @@
         </div>
     </section>
 
+    <!-- Service Center Banner -->
+    <section id="service" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-slate-800 to-blue-950 rounded-3xl p-8 sm:p-12 border border-slate-700/80 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="max-w-2xl">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-wrench"></i> Capece Auto Service & Diagnostics
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Factory-Level Maintenance, Brakes, Tires & State Inspections</h2>
+                    <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                        From routine synthetic oil changes and PA state safety/emissions inspections to European diagnostics, alignment, and performance upgrades—our ASE-certified technicians service all makes and models.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+                    <button onclick="openAppointmentModal('Service Bay')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-4 rounded-xl shadow-lg transition-colors cursor-pointer text-center">
+                        Book Service Appointment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Why Choose Us Section -->
     <section id="about" class="py-20 bg-white border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-blue-600 font-bold text-xs uppercase tracking-widest">The Capece Auto Standard</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">A Modern Approach to Buying & Servicing</h2>
+                <p class="text-slate-600 mt-3">We eliminated the friction, markups, and guesswork of traditional dealerships—backed by our in-house master service center.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Pillar 1 -->
                 <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/80 hover:border-blue-300 hover:shadow-lg transition-all group">
                     <div class="w-14 h-14 rounded-2xl bg-blue-600/10 text-blue-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                         <i class="fa-solid fa-clipboard-check"></i>
@@ -259,7 +288,6 @@
                     </p>
                 </div>
 
-                <!-- Pillar 2 -->
                 <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/80 hover:border-blue-300 hover:shadow-lg transition-all group">
                     <div class="w-14 h-14 rounded-2xl bg-blue-600/10 text-blue-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                         <i class="fa-solid fa-tags"></i>
@@ -270,18 +298,16 @@
                     </p>
                 </div>
 
-                <!-- Pillar 3 -->
                 <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/80 hover:border-blue-300 hover:shadow-lg transition-all group">
                     <div class="w-14 h-14 rounded-2xl bg-blue-600/10 text-blue-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                         <i class="fa-solid fa-building-columns"></i>
                     </div>
                     <h3 class="text-xl font-bold text-slate-900 mb-3">Flexible Financing</h3>
                     <p class="text-slate-600 text-sm leading-relaxed">
-                        We partner with 25+ national prime lenders and credit unions to secure competitive APR terms tailored to your financial goals in minutes.
+                        We partner with 25+ national prime lenders and local credit unions to secure competitive APR terms tailored to your financial goals in minutes.
                     </p>
                 </div>
 
-                <!-- Pillar 4 -->
                 <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/80 hover:border-blue-300 hover:shadow-lg transition-all group">
                     <div class="w-14 h-14 rounded-2xl bg-blue-600/10 text-blue-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                         <i class="fa-solid fa-rotate-left"></i>
@@ -312,9 +338,7 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <!-- Controls -->
                     <div class="space-y-6">
-                        <!-- Vehicle Price -->
                         <div>
                             <div class="flex justify-between text-sm font-bold mb-2">
                                 <label for="calc-price" class="text-slate-700">Vehicle Price</label>
@@ -327,7 +351,6 @@
                             </div>
                         </div>
 
-                        <!-- Down Payment -->
                         <div>
                             <div class="flex justify-between text-sm font-bold mb-2">
                                 <label for="calc-down" class="text-slate-700">Down Payment</label>
@@ -340,7 +363,6 @@
                             </div>
                         </div>
 
-                        <!-- Trade-In Value -->
                         <div>
                             <div class="flex justify-between text-sm font-bold mb-2">
                                 <label for="calc-trade" class="text-slate-700">Trade-In Value</label>
@@ -349,7 +371,6 @@
                             <input type="range" id="calc-trade" min="0" max="80000" step="500" value="5000" class="w-full accent-blue-600 cursor-pointer h-2 bg-slate-200 rounded-lg">
                         </div>
 
-                        <!-- Loan Term & APR -->
                         <div class="grid grid-cols-2 gap-4 pt-2">
                             <div>
                                 <label for="calc-term" class="block text-xs font-bold text-slate-700 mb-1.5">Loan Term</label>
@@ -372,7 +393,6 @@
                         </div>
                     </div>
 
-                    <!-- Output Card -->
                     <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Estimated Monthly Payment</span>
@@ -398,7 +418,7 @@
                         </div>
 
                         <div class="mt-8">
-                            <button onclick="showToast('Pre-qualification request initialized! A finance specialist will follow up shortly.', 'success')" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-5 rounded-xl transition-colors shadow-lg cursor-pointer">
+                            <button onclick="showToast('Pre-qualification request initialized! A finance specialist will follow up shortly.')" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-5 rounded-xl transition-colors shadow-lg cursor-pointer">
                                 Get Pre-Qualified (No Credit Impact)
                             </button>
                             <p class="text-[11px] text-slate-400 mt-3 text-center">
@@ -469,59 +489,60 @@
                         <i class="fa-solid fa-star"></i>
                         <i class="fa-solid fa-star"></i>
                     </div>
-                    <span class="text-sm font-bold">4.9 Google & DealerRater Score</span>
+                    <span class="text-sm font-bold">4.9 Average across Google & DealerRater</span>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Review 1 -->
-                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-8 flex flex-col justify-between">
+                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-7 flex flex-col justify-between">
                     <div>
                         <div class="flex text-amber-400 text-xs mb-4 gap-1">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                     </div>
-                    <div class="mt-6 pt-6 border-t border-slate-700/60 flex items-center gap-3.5">
+                        </div>
+                        <p class="text-slate-200 text-sm leading-relaxed italic">
+                            "Best car-buying experience I’ve ever had. Capece Auto sent a 15-minute walkaround video showing paint meter readings before I even visited. Zero pressure and fair trade value."
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-slate-700/70 flex items-center gap-3">
                         <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-sm">MR</div>
                         <div>
-                            <div class="font-bold text-sm text-white">Marcus Reynolds</div>
-                            <div class="text-xs text-slate-400">Purchased 2024 Porsche Taycan 4S</div>
+                            <div class="text-sm font-bold text-white">Marcus Reynolds</div>
+                            <div class="text-xs text-slate-400">Purchased 2024 Porsche 911 Carrera</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Review 2 -->
-                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-8 flex flex-col justify-between">
+                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-7 flex flex-col justify-between">
                     <div>
                         <div class="flex text-amber-400 text-xs mb-4 gap-1">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                         </div>
                         <p class="text-slate-200 text-sm leading-relaxed italic">
-                            "Zero dealer prep fees and a fair trade-in valuation right out of the gate. My M3 Competition looked brand new inside and out, and financing took less than 20 minutes in their lounge."
+                            "Everything was handled digitally in under an hour. My BMW M3 arrived spotless, serviced, and with a full tank. I bring it back to their service bay for all maintenance."
                         </p>
                     </div>
-                    <div class="mt-6 pt-6 border-t border-slate-700/60 flex items-center gap-3.5">
-                        <div class="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-sm">EL</div>
+                    <div class="mt-6 pt-5 border-t border-slate-700/70 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-sm">EC</div>
                         <div>
-                            <div class="font-bold text-sm text-white">Elena Lin</div>
-                            <div class="text-xs text-slate-400">Purchased 2023 BMW M3 Competition</div>
+                            <div class="text-sm font-bold text-white">Elena Castellanos</div>
+                            <div class="text-xs text-slate-400">Purchased 2025 BMW M3 Competition</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Review 3 -->
-                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-8 flex flex-col justify-between">
+                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-7 flex flex-col justify-between">
                     <div>
                         <div class="flex text-amber-400 text-xs mb-4 gap-1">
                             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
                         </div>
                         <p class="text-slate-200 text-sm leading-relaxed italic">
-                            "The 7-day return policy gave me complete confidence buying my first EV. Their team walked me through home charger setup and beat my credit union's interest rate by half a percent."
+                            "They beat my credit union’s APR by almost a full point and gave me $3,200 more for my trade-in than two local franchise dealers. Truly transparent pricing."
                         </p>
                     </div>
-                    <div class="mt-6 pt-6 border-t border-slate-700/60 flex items-center gap-3.5">
+                    <div class="mt-6 pt-5 border-t border-slate-700/70 flex items-center gap-3">
                         <div class="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center font-bold text-sm">DK</div>
                         <div>
-                            <div class="font-bold text-sm text-white">David Kowalski</div>
+                            <div class="text-sm font-bold text-white">David Kowalski</div>
                             <div class="text-xs text-slate-400">Purchased 2024 Rivian R1S Adventure</div>
                         </div>
                     </div>
@@ -530,475 +551,370 @@
         </div>
     </section>
 
-    <!-- Comprehensive Footer with Hours, Location & Contact Form -->
+    <!-- Contact & Showroom Footer -->
     <footer id="contact" class="bg-slate-950 text-slate-300 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
                 
-                <!-- Brand & Dealership Info (4 cols) -->
-                <div class="lg:col-span-4 space-y-6">
+                <div class="lg:col-span-4 space-y-5">
                     <a href="#" class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white">
+                        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-md">
                             <i class="fa-solid fa-gauge-high text-xl"></i>
                         </div>
-                        <span class="text-2xl font-extrabold tracking-tight text-white">APEX<span class="text-blue-500">MOTORS</span></span>
+                        <div>
+                            <span class="text-2xl font-extrabold tracking-tight text-white">Capece<span class="text-blue-500">Auto</span></span>
+                            <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-400 -mt-1">Sales and Service</span>
+                        </div>
                     </a>
                     <p class="text-sm text-slate-400 leading-relaxed">
-                        Premier purveyor of certified luxury, exotic, and electric automobiles. Serving enthusiasts locally and nationwide with enclosed doorstep delivery.
+                        Curating the finest pre-owned performance, luxury, and electric vehicles—backed by our full-service automotive facility.
                     </p>
-                    <div class="space-y-3 text-sm">
+                    <div class="space-y-2.5 text-sm pt-2">
                         <div class="flex items-start gap-3">
                             <i class="fa-solid fa-location-dot text-blue-500 mt-1"></i>
-                            <span>1250 Grand Boulevard, Suite 100<br>King of Prussia, PA 19406</span>
+                            <span>740 Motorcar Way, Suite 100<br>Glenside, PA 19038</span>
                         </div>
                         <div class="flex items-center gap-3">
                             <i class="fa-solid fa-phone text-blue-500"></i>
-                            <a href="tel:+16105550194" class="hover:text-white transition-colors">(610) 555-0194</a>
+                            <a href="tel:+12155550194" class="hover:text-white transition-colors">(215) 555-0194</a>
                         </div>
                         <div class="flex items-center gap-3">
                             <i class="fa-solid fa-envelope text-blue-500"></i>
-                            <a href="mailto:concierge@apexmotors.example" class="hover:text-white transition-colors">concierge@apexmotors.example</a>
+                            <a href="mailto:sales@capeceauto.com" class="hover:text-white transition-colors">sales@capeceauto.com</a>
                         </div>
-                    </div>
-                    <div class="flex gap-3 pt-2">
-                        <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="#contact" aria-label="YouTube" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors">
-                            <i class="fa-brands fa-youtube"></i>
-                        </a>
-                        <a href="#contact" aria-label="X Twitter" class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors">
-                            <i class="fa-brands fa-x-twitter"></i>
-                        </a>
                     </div>
                 </div>
 
-                <!-- Showroom Hours & Quick Links (3 cols) -->
-                <div class="lg:col-span-3 space-y-6">
-                    <h3 class="text-white font-bold text-base uppercase tracking-wider">Showroom Hours</h3>
+                <div class="lg:col-span-3">
+                    <h3 class="text-white font-bold text-base uppercase tracking-wider mb-5">Sales & Service Hours</h3>
                     <ul class="space-y-2.5 text-sm text-slate-400">
-                        <li class="flex justify-between border-b border-slate-900 pb-2">
-                            <span>Monday – Friday</span>
-                            <span class="text-white font-semibold">9:00 AM – 8:00 PM</span>
-                        </li>
-                        <li class="flex justify-between border-b border-slate-900 pb-2">
-                            <span>Saturday</span>
-                            <span class="text-white font-semibold">9:00 AM – 6:00 PM</span>
-                        </li>
-                        <li class="flex justify-between pb-2">
-                            <span>Sunday</span>
-                            <span class="text-blue-400 font-semibold">By Appointment</span>
-                        </li>
+                        <li class="flex justify-between"><span>Mon – Fri (Sales):</span> <span class="text-white font-medium">9:00 AM – 8:00 PM</span></li>
+                        <li class="flex justify-between"><span>Mon – Fri (Service):</span> <span class="text-white font-medium">7:30 AM – 6:00 PM</span></li>
+                        <li class="flex justify-between"><span>Saturday:</span> <span class="text-white font-medium">9:00 AM – 6:00 PM</span></li>
+                        <li class="flex justify-between"><span>Sunday:</span> <span class="text-blue-400 font-medium">By Private Appt</span></li>
                     </ul>
-
-                    <div class="pt-2">
-                        <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-3">Quick Navigation</h4>
-                        <div class="grid grid-cols-2 gap-2 text-sm">
-                            <a href="#inventory" class="hover:text-blue-400 transition-colors">Inventory</a>
-                            <a href="#financing" class="hover:text-blue-400 transition-colors">Payment Calc</a>
-                            <a href="#sell-trade" class="hover:text-blue-400 transition-colors">Sell Your Car</a>
-                            <a href="#about" class="hover:text-blue-400 transition-colors">Our Guarantee</a>
-                        </div>
+                    <div class="mt-6 flex gap-3">
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
                     </div>
                 </div>
 
-                <!-- Concierge Contact Form (5 cols) -->
-                <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-800">
-                    <h3 class="text-white font-bold text-lg mb-1">Message a Specialist</h3>
-                    <p class="text-xs text-slate-400 mb-5">Have a question about a specific VIN, nationwide shipping, or financing? Reach out directly.</p>
-                    
-                    <form id="footer-contact-form" class="space-y-3.5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <input type="text" required placeholder="Your Name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                            <input type="email" required placeholder="Email Address" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                <div class="lg:col-span-5">
+                    <h3 class="text-white font-bold text-base uppercase tracking-wider mb-5">Message Sales or Service</h3>
+                    <form id="footer-contact-form" class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" required placeholder="Your Name" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
+                            <input type="email" required placeholder="Email Address" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
                         </div>
-                        <input type="tel" placeholder="Phone Number (Optional)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                        <textarea rows="3" required placeholder="How can our team assist you?" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
-                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl transition-colors cursor-pointer">
-                            Send Inquiry
+                        <textarea rows="2" required placeholder="Ask about a specific vehicle, financing, or service appointment..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"></textarea>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-6 py-2.5 rounded-xl transition-colors cursor-pointer">
+                            Send Message
                         </button>
                     </form>
                 </div>
+
             </div>
 
             <div class="mt-14 pt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-                <p>&copy; 2026 Apex Motors Auto Group LLC. All rights reserved.</p>
+                <p>&copy; 2026 Capece Auto Sales and Service LLC. All rights reserved.</p>
                 <div class="flex gap-6">
-                    <a href="#contact" class="hover:text-slate-300">Privacy Policy</a>
-                    <a href="#contact" class="hover:text-slate-300">Terms of Sale</a>
-                    <a href="#contact" class="hover:text-slate-300">Financing Disclosures</a>
+                    <a href="#" class="hover:text-slate-300">Privacy Policy</a>
+                    <a href="#" class="hover:text-slate-300">Terms of Sale</a>
+                    <a href="#" class="hover:text-slate-300">Service Warranty</a>
                 </div>
             </div>
         </div>
     </footer>
 
     <!-- Vehicle Details Modal -->
-    <div id="vehicle-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
-            <div class="relative">
-                <img id="modal-img" src="" alt="Vehicle Preview" class="w-full h-64 sm:h-80 object-cover">
-                <button onclick="closeVehicleModal()" aria-label="Close Modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/80 text-white hover:bg-slate-900 flex items-center justify-center transition-colors cursor-pointer">
-                    <i class="fa-solid fa-xmark text-lg"></i>
+    <div id="vehicle-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="relative h-64 sm:h-72 bg-slate-900">
+                <img id="modal-car-img" src="" alt="Vehicle" class="w-full h-full object-cover">
+                <button onclick="closeVehicleModal()" aria-label="Close modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/80 text-white hover:bg-slate-900 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
                 </button>
-                <div id="modal-badge" class="absolute bottom-4 left-4 bg-blue-600 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-xl shadow-md">
-                    Certified Pre-Owned
-                </div>
+                <span id="modal-car-badge" class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold uppercase tracking-wider"></span>
             </div>
-
             <div class="p-6 sm:p-8">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
-                        <span id="modal-year-make" class="text-xs font-bold uppercase tracking-widest text-blue-600">2024 PORSCHE</span>
-                        <h3 id="modal-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">911 Carrera GTS</h3>
+                        <h3 id="modal-car-title" class="text-2xl font-extrabold text-slate-900"></h3>
+                        <p id="modal-car-trim" class="text-sm text-slate-500 font-medium"></p>
                     </div>
-                    <div class="sm:text-right">
-                        <div id="modal-price" class="text-3xl font-extrabold text-slate-900">$148,900</div>
-                        <div id="modal-est-payment" class="text-xs font-semibold text-slate-500 mt-0.5">Est. $2,115/mo with 20% down</div>
+                    <div class="text-left sm:text-right">
+                        <div id="modal-car-price" class="text-2xl font-extrabold text-blue-600"></div>
+                        <div id="modal-car-monthly" class="text-xs text-slate-500 font-semibold"></div>
                     </div>
                 </div>
 
-                <!-- Key Specs Grid -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 my-6">
-                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+                <div class="grid grid-cols-3 gap-3 py-4 border-y border-slate-100 my-4 text-center">
+                    <div class="bg-slate-50 p-3 rounded-xl">
                         <div class="text-xs text-slate-400 font-semibold">Mileage</div>
-                        <div id="modal-mileage" class="text-sm font-bold text-slate-900 mt-0.5">4,120 mi</div>
+                        <div id="modal-car-mileage" class="text-sm font-bold text-slate-800 mt-0.5"></div>
                     </div>
-                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+                    <div class="bg-slate-50 p-3 rounded-xl">
                         <div class="text-xs text-slate-400 font-semibold">Powertrain</div>
-                        <div id="modal-fuel" class="text-sm font-bold text-slate-900 mt-0.5">Twin-Turbo Gas</div>
+                        <div id="modal-car-engine" class="text-sm font-bold text-slate-800 mt-0.5"></div>
                     </div>
-                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
-                        <div class="text-xs text-slate-400 font-semibold">Transmission</div>
-                        <div id="modal-trans" class="text-sm font-bold text-slate-900 mt-0.5">8-Speed PDK</div>
-                    </div>
-                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+                    <div class="bg-slate-50 p-3 rounded-xl">
                         <div class="text-xs text-slate-400 font-semibold">Drivetrain</div>
-                        <div id="modal-drive" class="text-sm font-bold text-slate-900 mt-0.5">AWD</div>
+                        <div id="modal-car-drive" class="text-sm font-bold text-slate-800 mt-0.5"></div>
                     </div>
                 </div>
 
-                <p id="modal-desc" class="text-slate-600 text-sm leading-relaxed mb-6">
-                    Finished in Chalk over Black leather/Race-Tex interior. Includes Sport Chrono Package, Front Axle Lift, Bose Surround Sound, and full front-end PPF.
-                </p>
-
-                <!-- Highlighted Features -->
-                <div class="mb-8">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Factory Packages & Highlights</h4>
-                    <div id="modal-features" class="flex flex-wrap gap-2">
-                        <!-- Injected badges -->
-                    </div>
-                </div>
+                <p id="modal-car-desc" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
 
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <button id="modal-book-btn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-colors flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-regular fa-calendar-check"></i>
-                        <span>Book Test Drive for This Vehicle</span>
+                    <button id="modal-test-drive-btn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-5 rounded-xl transition-colors cursor-pointer">
+                        Book Test Drive
                     </button>
-                    <button id="modal-calc-btn" class="bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold py-3.5 px-6 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-calculator"></i>
-                        <span>Load in Calculator</span>
+                    <button id="modal-calc-btn" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold py-3.5 px-5 rounded-xl transition-colors cursor-pointer">
+                        Calculate Payment
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Schedule Test Drive Modal -->
-    <div id="test-drive-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-blue-600">VIP Showroom Experience</span>
-                    <h3 class="text-2xl font-extrabold text-slate-900 mt-0.5">Schedule a Test Drive</h3>
-                </div>
-                <button onclick="closeTestDriveModal()" aria-label="Close Modal" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center transition-colors cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
+    <!-- Schedule Appointment Modal (Sales Test Drive or Service Bay) -->
+    <div id="appointment-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeAppointmentModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="text-blue-600 font-bold text-xs uppercase tracking-widest">Capece Auto Concierge</span>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-1 mb-2">Schedule Your Visit</h3>
+            <p class="text-sm text-slate-600 mb-5">Book a private showroom test drive or reserve a service bay appointment.</p>
 
-            <form id="test-drive-form" class="space-y-4">
+            <form id="appointment-form" class="space-y-4">
                 <div>
-                    <label for="td-vehicle" class="block text-xs font-bold text-slate-700 mb-1.5">Preferred Vehicle</label>
-                    <select id="td-vehicle" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                        <!-- Options populated via JS -->
+                    <label for="appt-type" class="block text-xs font-bold text-slate-700 mb-1">Department</label>
+                    <select id="appt-type" onchange="toggleApptFields()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <option value="Test Drive">Sales — Showroom Test Drive</option>
+                        <option value="Service Bay">Service — Maintenance / Inspection</option>
                     </select>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div id="appt-vehicle-group">
+                    <label for="td-vehicle" class="block text-xs font-bold text-slate-700 mb-1">Select Vehicle</label>
+                    <select id="td-vehicle" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <option value="2024 Porsche 911 Carrera S">2024 Porsche 911 Carrera S</option>
+                        <option value="2025 BMW M3 Competition">2025 BMW M3 Competition</option>
+                        <option value="2024 Mercedes-Benz AMG GT 55">2024 Mercedes-Benz AMG GT 55</option>
+                        <option value="2024 Audi RS e-tron GT">2024 Audi RS e-tron GT</option>
+                        <option value="2025 Tesla Model S Plaid">2025 Tesla Model S Plaid</option>
+                        <option value="2024 Rivian R1S Adventure">2024 Rivian R1S Adventure</option>
+                    </select>
+                </div>
+                <div id="appt-service-group" class="hidden">
+                    <label for="service-notes" class="block text-xs font-bold text-slate-700 mb-1">Vehicle & Service Needed</label>
+                    <input type="text" id="service-notes" placeholder="e.g. 2021 Audi Q5 — Oil Service & PA Inspection" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label for="td-date" class="block text-xs font-bold text-slate-700 mb-1.5">Preferred Date</label>
-                        <input type="date" id="td-date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <label for="td-date" class="block text-xs font-bold text-slate-700 mb-1">Preferred Date</label>
+                        <input type="date" id="td-date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
                     </div>
                     <div>
-                        <label for="td-time" class="block text-xs font-bold text-slate-700 mb-1.5">Preferred Time</label>
-                        <select id="td-time" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                            <option>10:00 AM</option>
-                            <option>12:30 PM</option>
-                            <option>3:00 PM</option>
-                            <option>5:30 PM</option>
+                        <label for="td-time" class="block text-xs font-bold text-slate-700 mb-1">Preferred Time</label>
+                        <select id="td-time" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option>9:00 AM</option>
+                            <option>11:30 AM</option>
+                            <option>2:00 PM</option>
+                            <option>4:30 PM</option>
                         </select>
                     </div>
                 </div>
                 <div>
-                    <label for="td-name" class="block text-xs font-bold text-slate-700 mb-1.5">Full Name</label>
-                    <input type="text" id="td-name" required placeholder="Alex Morgan" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    <label for="td-name" class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                    <input type="text" id="td-name" required placeholder="Alex Morgan" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="td-email" class="block text-xs font-bold text-slate-700 mb-1.5">Email</label>
-                        <input type="email" id="td-email" required placeholder="alex@example.com" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                    </div>
-                    <div>
-                        <label for="td-phone" class="block text-xs font-bold text-slate-700 mb-1.5">Mobile Phone</label>
-                        <input type="tel" id="td-phone" required placeholder="(555) 234-5678" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
-                    </div>
+                <div>
+                    <label for="td-phone" class="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
+                    <input type="tel" id="td-phone" required placeholder="(215) 555-0148" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
                 </div>
-
-                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-colors mt-2 cursor-pointer">
-                    Confirm Test Drive Appointment
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-colors cursor-pointer">
+                    Confirm Appointment
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- Interactive JavaScript -->
+    <!-- Interactive Application Script -->
     <script>
-        // ==========================================
-        // 1. INVENTORY DATA STORE (6 CURATED VEHICLES)
-        // ==========================================
-        const vehicles = [
+        const inventoryData = [
             {
-                id: 'v1',
+                id: 1,
                 year: 2024,
                 make: 'Porsche',
-                model: '911 Carrera GTS',
-                price: 148900,
-                mileage: 4120,
+                model: '911 Carrera S',
+                trim: 'Sport Chrono • PASM • Guards Red',
                 body: 'Coupe',
-                fuel: 'Gasoline',
-                transmission: '8-Speed PDK',
-                drivetrain: 'AWD',
-                badge: 'Low Miles',
+                price: 134900,
+                mileage: '4,820 mi',
+                engine: '3.0L Twin-Turbo H6',
+                drive: 'RWD',
+                badge: 'Certified 1-Owner',
                 image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80',
-                description: 'Finished in Chalk over Black leather & Race-Tex. Equipped with Sport Chrono Package, Front Axle Lift System, Bose Surround Sound, and full front-end paint protection film.',
-                features: ['Sport Chrono', 'Front Axle Lift', 'PASM Sport Suspension', '1-Owner CARFAX']
+                description: 'Immaculate 1-owner 992 Carrera S finished in Guards Red over Black Leather. Equipped with Sport Chrono Package, Sport Exhaust, and Front Axle Lift.'
             },
             {
-                id: 'v2',
-                year: 2024,
+                id: 2,
+                year: 2025,
                 make: 'BMW',
-                model: 'M3 Competition xDrive',
-                price: 84500,
-                mileage: 8940,
+                model: 'M3 Competition',
+                trim: 'xDrive • Carbon Bucket Seats',
                 body: 'Sedan',
-                fuel: 'Gasoline',
-                transmission: '8-Speed M Steptronic',
-                drivetrain: 'AWD',
-                badge: 'Apex Certified',
+                price: 84500,
+                mileage: '6,150 mi',
+                engine: '3.0L M TwinPower I6',
+                drive: 'AWD',
+                badge: 'Low Mileage',
                 image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=80',
-                description: 'Isle of Man Green Metallic over Kyalami Orange/Black Full Merino Leather. Features M Carbon Bucket Seats, Executive Package, and M Shadowline Laserlights.',
-                features: ['M Carbon Buckets', 'Executive Package', 'Harman Kardon Audio', 'Carbon Roof']
+                description: 'Finished in Isle of Man Green with Kyalami Orange M Carbon bucket seats, Executive Package, and M Carbon exterior trim.'
             },
             {
-                id: 'v3',
+                id: 3,
                 year: 2024,
-                make: 'Rivian',
-                model: 'R1S Adventure Quad-Motor',
-                price: 79900,
-                mileage: 6450,
-                body: 'SUV',
-                fuel: 'Electric',
-                transmission: 'Single-Speed Direct',
-                drivetrain: 'Quad-Motor AWD',
-                badge: '321-Mi Range',
-                image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1000&q=80',
-                description: 'El Cap Granite with Ocean Coast vegan leather & ash wood trim. Includes Large Battery Pack, 22-inch Sport Dark wheels, air suspension, and Meridian Elevation audio.',
-                features: ['Large Battery Pack', 'Air Suspension', '3-Row Seating', 'Driver+ Autonomy']
-            },
-            {
-                id: 'v4',
-                year: 2023,
                 make: 'Mercedes-Benz',
-                model: 'AMG GT 53 4-Door Coupe',
-                price: 96400,
-                mileage: 11200,
+                model: 'AMG GT 55',
+                trim: '4MATIC+ • Performance Exhaust',
                 body: 'Coupe',
-                fuel: 'Hybrid',
-                transmission: '9-Speed AMG SPEEDSHIFT',
-                drivetrain: '4MATIC+ AWD',
-                badge: 'V6 EQ Boost',
+                price: 128900,
+                mileage: '3,410 mi',
+                engine: '4.0L Handcrafted V8 Biturbo',
+                drive: 'AWD',
+                badge: 'Showroom Mint',
                 image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=80',
-                description: 'Obsidian Black Metallic with Saddle Brown Nappa Leather. Outfitted with AMG Night Package, Burmester Surround Sound, Panoramic Roof, and active multicontour massage seats.',
-                features: ['AMG Night Package', 'Burmester Sound', 'Massage Seats', 'Active Aero']
+                description: 'Handcrafted AMG 4.0L V8 biturbo power paired with rear-axle steering, Burmester 3D surround sound, and AMG Night Package.'
             },
             {
-                id: 'v5',
+                id: 4,
                 year: 2024,
                 make: 'Audi',
-                model: 'RS6 Avant Performance',
-                price: 126800,
-                mileage: 5300,
-                body: 'SUV',
-                fuel: 'Gasoline',
-                transmission: '8-Speed Tiptronic',
-                drivetrain: 'quattro AWD',
-                badge: 'Rare Spec',
-                image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=80',
-                description: 'Nardo Gray over Valcona Honeycomb-stitched leather with red contrast stitching. Includes Carbon Optic Package, Dynamic Ride Control, and Bang & Olufsen 3D Advanced Sound.',
-                features: ['621 HP Twin-Turbo V8', 'Carbon Optic Pkg', 'Rear-Wheel Steering', 'B&O 3D Sound']
+                model: 'RS e-tron GT',
+                trim: 'Carbon Roof • Year One Package',
+                body: 'Electric',
+                price: 79900,
+                mileage: '8,900 mi',
+                engine: '637 HP Dual-Motor EV',
+                drive: 'quattro AWD',
+                badge: 'EV Tax Eligible',
+                image: 'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1000&q=80',
+                description: '800-volt fast-charging grand tourer featuring matte carbon fiber roof, ceramic brakes, and Bang & Olufsen 3D sound.'
             },
             {
-                id: 'v6',
-                year: 2024,
+                id: 5,
+                year: 2025,
                 make: 'Tesla',
                 model: 'Model S Plaid',
+                trim: '1,020 HP • Track Pack Brakes',
+                body: 'Electric',
                 price: 74900,
-                mileage: 7810,
-                body: 'Sedan',
-                fuel: 'Electric',
-                transmission: 'Tri-Motor Direct',
-                drivetrain: 'Tri-Motor AWD',
-                badge: '1,020 HP',
+                mileage: '5,200 mi',
+                engine: 'Tri-Motor All-Wheel Drive',
+                drive: 'AWD',
+                badge: 'Clean CARFAX',
                 image: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1000&q=80',
-                description: 'Ultra Red with Cream Premium Interior and Carbon Fiber Decor. Equipped with 21-inch Arachnid Wheels, Track Mode, and Full Self-Driving (Supervised) capability.',
-                features: ['0-60 in 1.99s', '21" Arachnid Wheels', 'FSD Included', '22-Speaker Audio']
+                description: 'Ultra Red exterior with Cream interior, 21-inch Arachnid wheels, Full Self-Driving capability included, and full factory battery warranty.'
+            },
+            {
+                id: 6,
+                year: 2024,
+                make: 'Rivian',
+                model: 'R1S Adventure',
+                trim: 'Quad-Motor • Large Battery Pack',
+                body: 'SUV',
+                price: 76500,
+                mileage: '9,400 mi',
+                engine: '835 HP Quad-Motor EV',
+                drive: 'Quad AWD',
+                badge: '7-Passenger',
+                image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=80',
+                description: 'Adventure-ready 3-row electric SUV in Forest Green with Ocean Coast ash wood interior, reinforced underbody shield, and air suspension.'
             }
         ];
 
-        // ==========================================
-        // 2. RENDER INVENTORY CARDS & FILTERS
-        // ==========================================
-        const inventoryGrid = document.getElementById('inventory-grid');
-        const noResults = document.getElementById('no-results');
-        const resetFiltersBtn = document.getElementById('reset-filters-btn');
+        const formatCurrency = (num) => '$' + Math.round(num).toLocaleString('en-US');
 
-        function formatCurrency(num) {
-            return '$' + Number(num).toLocaleString('en-US');
+        function estimateMonthly(price) {
+            const principal = price * 0.8;
+            const r = 0.054 / 12;
+            const n = 60;
+            return Math.round((principal * r) / (1 - Math.pow(1 + r, -n)));
         }
 
-        function formatNumber(num) {
-            return Number(num).toLocaleString('en-US');
-        }
+        function renderInventory(vehicles) {
+            const grid = document.getElementById('inventory-grid');
+            const noResults = document.getElementById('no-results');
+            grid.innerHTML = '';
 
-        function renderVehicles(list) {
-            inventoryGrid.innerHTML = '';
-
-            if (list.length === 0) {
-                inventoryGrid.classList.add('hidden');
+            if (vehicles.length === 0) {
                 noResults.classList.remove('hidden');
                 return;
             }
-
-            inventoryGrid.classList.remove('hidden');
             noResults.classList.add('hidden');
 
-            list.forEach(car => {
-                // Estimate rough monthly payment (20% down, 60 mos, 5.4% APR)
-                const principal = car.price * 0.8;
-                const r = 0.054 / 12;
-                const estMonthly = Math.round((principal * r) / (1 - Math.pow(1 + r, -60)));
-
-                const fuelIcon = car.fuel === 'Electric' ? 'fa-bolt text-emerald-500' : 'fa-gas-pump text-blue-500';
-
-                const card = document.createElement('article');
-                card.className = 'bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group';
-
+            vehicles.forEach(car => {
+                const monthly = estimateMonthly(car.price);
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group';
                 card.innerHTML = `
-                    <div>
-                        <!-- Vehicle Image Container -->
-                        <div class="relative h-56 overflow-hidden bg-slate-900">
-                            <img 
-                                src="${car.image}" 
-                                onerror="this.src='https://placehold.co/800x500/0f172a/ffffff?text=${car.year}+${car.make}+${car.model}'"
-                                alt="${car.year} ${car.make} ${car.model}" 
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            >
-                            <div class="absolute top-3.5 left-3.5 bg-slate-900/85 backdrop-blur-md text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-xl">
-                                ${car.badge}
-                            </div>
-                            <div class="absolute top-3.5 right-3.5 bg-white/95 backdrop-blur-md text-slate-900 text-xs font-extrabold px-3 py-1 rounded-xl shadow-sm">
-                                ${car.year}
-                            </div>
-                        </div>
-
-                        <!-- Card Content -->
-                        <div class="p-6">
-                            <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">${car.make}</span>
-                                    <h3 class="text-xl font-extrabold text-slate-900 mt-0.5 group-hover:text-blue-600 transition-colors">${car.model}</h3>
-                                </div>
-                            </div>
-
-                            <!-- Price & Est Payment -->
-                            <div class="mt-4 flex items-baseline justify-between border-b border-slate-100 pb-4">
-                                <div class="text-2xl font-extrabold text-slate-900">${formatCurrency(car.price)}</div>
-                                <div class="text-xs font-semibold text-slate-500">Est. ${formatCurrency(estMonthly)}/mo</div>
-                            </div>
-
-                            <!-- Badges: Mileage, Fuel, Transmission -->
-                            <div class="grid grid-cols-3 gap-2 mt-4 text-xs font-semibold text-slate-600">
-                                <div class="bg-slate-50 rounded-xl px-2.5 py-2 flex items-center gap-1.5 border border-slate-100 truncate">
-                                    <i class="fa-solid fa-road text-slate-400"></i>
-                                    <span class="truncate">${formatNumber(car.mileage)} mi</span>
-                                </div>
-                                <div class="bg-slate-50 rounded-xl px-2.5 py-2 flex items-center gap-1.5 border border-slate-100 truncate">
-                                    <i class="fa-solid ${fuelIcon}"></i>
-                                    <span class="truncate">${car.fuel}</span>
-                                </div>
-                                <div class="bg-slate-50 rounded-xl px-2.5 py-2 flex items-center gap-1.5 border border-slate-100 truncate">
-                                    <i class="fa-solid fa-gears text-slate-400"></i>
-                                    <span class="truncate">${car.body}</span>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="relative h-56 overflow-hidden bg-slate-900">
+                        <img src="${car.image}" alt="${car.year} ${car.make} ${car.model}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-white text-xs font-bold">
+                            ${car.badge}
+                        </span>
+                        <span class="absolute bottom-3.5 right-3.5 px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">
+                            ${car.body}
+                        </span>
                     </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-blue-600 uppercase tracking-wider">${car.year} • ${car.make}</div>
+                            <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">${car.model}</h3>
+                            <p class="text-xs text-slate-500 mt-1">${car.trim}</p>
 
-                    <!-- Card Actions -->
-                    <div class="px-6 pb-6 pt-1 flex gap-2.5">
-                        <button onclick="openVehicleModal('${car.id}')" class="flex-1 bg-slate-900 hover:bg-blue-600 text-white text-sm font-bold py-3 px-4 rounded-xl transition-colors cursor-pointer">
-                            View Details
-                        </button>
-                        <button onclick="openTestDriveModal('${car.id}')" aria-label="Schedule Test Drive" title="Schedule Test Drive" class="px-3.5 py-3 rounded-xl border border-slate-200 hover:border-blue-600 hover:text-blue-600 text-slate-700 transition-colors cursor-pointer">
-                            <i class="fa-regular fa-calendar-check"></i>
-                        </button>
+                            <div class="flex items-center gap-4 mt-4 pt-4 border-t border-slate-100 text-xs font-semibold text-slate-600">
+                                <span><i class="fa-solid fa-road text-slate-400 mr-1"></i> ${car.mileage}</span>
+                                <span><i class="fa-solid fa-gear text-slate-400 mr-1"></i> ${car.drive}</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <div>
+                                <div class="text-2xl font-extrabold text-slate-900">${formatCurrency(car.price)}</div>
+                                <div class="text-xs text-slate-500 font-medium">Est. ${formatCurrency(monthly)}/mo</div>
+                            </div>
+                            <button onclick="openVehicleModal(${car.id})" class="bg-slate-900 hover:bg-blue-600 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                                View Details
+                            </button>
+                        </div>
                     </div>
                 `;
-
-                inventoryGrid.appendChild(card);
+                grid.appendChild(card);
             });
         }
 
-        // Filter Logic
         function filterVehicles() {
-            const makeVal = document.getElementById('search-make').value;
-            const modelVal = document.getElementById('search-model').value.trim().toLowerCase();
-            const priceVal = document.getElementById('search-price').value;
-            const bodyVal = document.getElementById('search-body').value;
+            const make = document.getElementById('search-make').value;
+            const keyword = document.getElementById('search-model').value.trim().toLowerCase();
+            const maxPrice = document.getElementById('search-price').value;
+            const body = document.getElementById('search-body').value;
 
-            const isFiltered = makeVal !== 'all' || modelVal !== '' || priceVal !== 'all' || bodyVal !== 'all';
-            resetFiltersBtn.classList.toggle('hidden', !isFiltered);
+            const isFiltered = make !== 'all' || keyword !== '' || maxPrice !== 'all' || body !== 'all';
+            document.getElementById('reset-filters-btn').classList.toggle('hidden', !isFiltered);
 
-            const filtered = vehicles.filter(v => {
-                const matchMake = makeVal === 'all' || v.make === makeVal;
-                const matchModel = modelVal === '' || v.model.toLowerCase().includes(modelVal) || v.make.toLowerCase().includes(modelVal);
-                const matchPrice = priceVal === 'all' || v.price <= Number(priceVal);
-                const matchBody = bodyVal === 'all' || v.body === bodyVal || (bodyVal === 'Electric' && v.fuel === 'Electric');
-                return matchMake && matchModel && matchPrice && matchBody;
+            const filtered = inventoryData.filter(car => {
+                const matchMake = make === 'all' || car.make === make;
+                const matchKeyword = !keyword || `${car.year} ${car.make} ${car.model} ${car.trim}`.toLowerCase().includes(keyword);
+                const matchPrice = maxPrice === 'all' || car.price <= Number(maxPrice);
+                const matchBody = body === 'all' || car.body === body;
+                return matchMake && matchKeyword && matchPrice && matchBody;
             });
 
-            renderVehicles(filtered);
-            updateActivePill(bodyVal);
-        }
-
-        function updateActivePill(activeCategory) {
-            document.querySelectorAll('.filter-pill').forEach(btn => {
-                const isMatch = btn.dataset.filter === activeCategory;
-                if (isMatch) {
-                    btn.className = 'filter-pill active px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white transition-all cursor-pointer';
-                } else {
-                    btn.className = 'filter-pill px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400 transition-all cursor-pointer';
-                }
-            });
+            renderInventory(filtered);
         }
 
         function resetAllFilters() {
@@ -1006,228 +922,181 @@
             document.getElementById('search-model').value = '';
             document.getElementById('search-price').value = 'all';
             document.getElementById('search-body').value = 'all';
+            document.querySelectorAll('.filter-pill').forEach(p => {
+                p.classList.remove('bg-slate-900', 'text-white');
+                p.classList.add('bg-white', 'text-slate-700');
+            });
+            const allPill = document.querySelector('.filter-pill[data-filter="all"]');
+            if (allPill) {
+                allPill.classList.add('bg-slate-900', 'text-white');
+                allPill.classList.remove('bg-white', 'text-slate-700');
+            }
             filterVehicles();
         }
 
-        // Hero Search Form Listener
         document.getElementById('hero-search-form').addEventListener('submit', (e) => {
             e.preventDefault();
             filterVehicles();
             document.getElementById('inventory').scrollIntoView({ behavior: 'smooth' });
         });
 
-        resetFiltersBtn.addEventListener('click', resetAllFilters);
-
-        // Quick Filter Pills Listener
         document.querySelectorAll('.filter-pill').forEach(pill => {
             pill.addEventListener('click', () => {
+                document.querySelectorAll('.filter-pill').forEach(p => {
+                    p.classList.remove('bg-slate-900', 'text-white');
+                    p.classList.add('bg-white', 'text-slate-700');
+                });
+                pill.classList.add('bg-slate-900', 'text-white');
+                pill.classList.remove('bg-white', 'text-slate-700');
+
                 document.getElementById('search-body').value = pill.dataset.filter;
                 filterVehicles();
             });
         });
 
-        // ==========================================
-        // 3. INTERACTIVE LOAN CALCULATOR
-        // ==========================================
-        const calcPrice = document.getElementById('calc-price');
-        const calcDown = document.getElementById('calc-down');
-        const calcTrade = document.getElementById('calc-trade');
-        const calcTerm = document.getElementById('calc-term');
-        const calcApr = document.getElementById('calc-apr');
-
-        function calculateLoan() {
-            const price = Number(calcPrice.value);
-            const down = Number(calcDown.value);
-            const trade = Number(calcTrade.value);
-            const months = Number(calcTerm.value);
-            const annualRate = Number(calcApr.value) / 100;
+        function updateCalculator() {
+            const price = Number(document.getElementById('calc-price').value);
+            const down = Number(document.getElementById('calc-down').value);
+            const trade = Number(document.getElementById('calc-trade').value);
+            const term = Number(document.getElementById('calc-term').value);
+            const apr = Number(document.getElementById('calc-apr').value);
 
             document.getElementById('calc-price-display').textContent = formatCurrency(price);
             document.getElementById('calc-down-display').textContent = formatCurrency(down);
             document.getElementById('calc-trade-display').textContent = formatCurrency(trade);
 
             const principal = Math.max(0, price - down - trade);
-            const monthlyRate = annualRate / 12;
-
+            const monthlyRate = (apr / 100) / 12;
             let monthlyPayment = 0;
-            let totalInterest = 0;
 
             if (principal > 0) {
-                if (monthlyRate === 0) {
-                    monthlyPayment = principal / months;
-                } else {
-                    monthlyPayment = (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
-                }
-                totalInterest = Math.max(0, (monthlyPayment * months) - principal);
+                monthlyPayment = monthlyRate === 0
+                    ? principal / term
+                    : (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -term));
             }
 
-            document.getElementById('calc-monthly-output').textContent = formatCurrency(Math.round(monthlyPayment));
+            const totalInterest = Math.max(0, (monthlyPayment * term) - principal);
+
+            document.getElementById('calc-monthly-output').textContent = formatCurrency(monthlyPayment);
             document.getElementById('calc-principal-output').textContent = formatCurrency(principal);
-            document.getElementById('calc-interest-output').textContent = formatCurrency(Math.round(totalInterest));
+            document.getElementById('calc-interest-output').textContent = formatCurrency(totalInterest);
         }
 
-        [calcPrice, calcDown, calcTrade, calcTerm, calcApr].forEach(el => {
-            el.addEventListener('input', calculateLoan);
+        ['calc-price', 'calc-down', 'calc-trade', 'calc-term', 'calc-apr'].forEach(id => {
+            document.getElementById(id).addEventListener('input', updateCalculator);
         });
 
-        // ==========================================
-        // 4. MODALS (VEHICLE DETAILS & TEST DRIVE)
-        // ==========================================
-        const vehicleModal = document.getElementById('vehicle-modal');
-        const testDriveModal = document.getElementById('test-drive-modal');
-
-        function openVehicleModal(vehicleId) {
-            const car = vehicles.find(v => v.id === vehicleId);
+        function openVehicleModal(carId) {
+            const car = inventoryData.find(c => c.id === carId);
             if (!car) return;
 
-            document.getElementById('modal-img').src = car.image;
-            document.getElementById('modal-badge').textContent = car.badge;
-            document.getElementById('modal-year-make').textContent = `${car.year} ${car.make}`;
-            document.getElementById('modal-title').textContent = car.model;
-            document.getElementById('modal-price').textContent = formatCurrency(car.price);
+            document.getElementById('modal-car-img').src = car.image;
+            document.getElementById('modal-car-badge').textContent = car.badge;
+            document.getElementById('modal-car-title').textContent = `${car.year} ${car.make} ${car.model}`;
+            document.getElementById('modal-car-trim').textContent = car.trim;
+            document.getElementById('modal-car-price').textContent = formatCurrency(car.price);
+            document.getElementById('modal-car-monthly').textContent = `Est. ${formatCurrency(estimateMonthly(car.price))}/mo with 20% down`;
+            document.getElementById('modal-car-mileage').textContent = car.mileage;
+            document.getElementById('modal-car-engine').textContent = car.engine;
+            document.getElementById('modal-car-drive').textContent = car.drive;
+            document.getElementById('modal-car-desc').textContent = car.description;
 
-            const principal = car.price * 0.8;
-            const r = 0.054 / 12;
-            const estMonthly = Math.round((principal * r) / (1 - Math.pow(1 + r, -60)));
-            document.getElementById('modal-est-payment').textContent = `Est. ${formatCurrency(estMonthly)}/mo with 20% down`;
-
-            document.getElementById('modal-mileage').textContent = `${formatNumber(car.mileage)} mi`;
-            document.getElementById('modal-fuel').textContent = car.fuel;
-            document.getElementById('modal-trans').textContent = car.transmission;
-            document.getElementById('modal-drive').textContent = car.drivetrain;
-            document.getElementById('modal-desc').textContent = car.description;
-
-            const featuresContainer = document.getElementById('modal-features');
-            featuresContainer.innerHTML = car.features.map(f => 
-                `<span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold border border-blue-100">
-                    <i class="fa-solid fa-check mr-1"></i>${f}
-                </span>`
-            ).join('');
-
-            document.getElementById('modal-book-btn').onclick = () => {
+            document.getElementById('modal-test-drive-btn').onclick = () => {
                 closeVehicleModal();
-                openTestDriveModal(car.id);
+                openAppointmentModal('Test Drive', `${car.year} ${car.make} ${car.model}`);
             };
 
             document.getElementById('modal-calc-btn').onclick = () => {
                 closeVehicleModal();
-                calcPrice.value = car.price;
-                calcDown.value = Math.round(car.price * 0.2);
-                calculateLoan();
+                document.getElementById('calc-price').value = car.price;
+                updateCalculator();
                 document.getElementById('financing').scrollIntoView({ behavior: 'smooth' });
-                showToast(`Loaded ${car.year} ${car.make} ${car.model} into payment calculator.`, 'info');
             };
 
-            vehicleModal.classList.remove('hidden');
-            vehicleModal.classList.add('flex');
+            const modal = document.getElementById('vehicle-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function closeVehicleModal() {
-            vehicleModal.classList.add('hidden');
-            vehicleModal.classList.remove('flex');
+            const modal = document.getElementById('vehicle-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
-        function openTestDriveModal(vehicleId = null) {
-            const select = document.getElementById('td-vehicle');
-            select.innerHTML = vehicles.map(v => 
-                `<option value="${v.id}" ${v.id === vehicleId ? 'selected' : ''}>${v.year} ${v.make} ${v.model} (${formatCurrency(v.price)})</option>`
-            ).join('');
-
-            // Set default date to tomorrow
-            const tomorrow = new Date();
-            tomorrow.setDate(tomorrow.getDate() + 1);
-            document.getElementById('td-date').value = tomorrow.toISOString().split('T')[0];
-
-            testDriveModal.classList.remove('hidden');
-            testDriveModal.classList.add('flex');
+        function toggleApptFields() {
+            const type = document.getElementById('appt-type').value;
+            const isService = type === 'Service Bay';
+            document.getElementById('appt-vehicle-group').classList.toggle('hidden', isService);
+            document.getElementById('appt-service-group').classList.toggle('hidden', !isService);
         }
 
-        function closeTestDriveModal() {
-            testDriveModal.classList.add('hidden');
-            testDriveModal.classList.remove('flex');
-        }
+        function openAppointmentModal(dept = 'Test Drive', selectedCar = '') {
+            document.getElementById('appt-type').value = dept;
+            toggleApptFields();
 
-        // Close modals on backdrop click
-        [vehicleModal, testDriveModal].forEach(modal => {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    modal.classList.add('hidden');
-                    modal.classList.remove('flex');
+            if (selectedCar) {
+                const select = document.getElementById('td-vehicle');
+                for (let opt of select.options) {
+                    if (opt.value.includes(selectedCar)) {
+                        select.value = opt.value;
+                        break;
+                    }
                 }
-            });
-        });
+            }
+            const modal = document.getElementById('appointment-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
 
-        // ==========================================
-        // 5. FORM SUBMISSIONS & TOAST NOTIFICATIONS
-        // ==========================================
-        function showToast(message, type = 'success') {
+        function closeAppointmentModal() {
+            const modal = document.getElementById('appointment-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showToast(message) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            const bgClass = type === 'success' ? 'bg-slate-900 border-emerald-500' : 'bg-slate-900 border-blue-500';
-            const iconClass = type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-info text-blue-400';
-
-            toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-4 rounded-2xl text-white text-sm font-medium shadow-2xl border-l-4 ${bgClass} transition-all duration-300 transform translate-y-2 opacity-0 max-w-md`;
-            toast.innerHTML = `
-                <i class="fa-solid ${iconClass} text-lg"></i>
-                <span>${message}</span>
-            `;
-
+            toast.className = 'pointer-events-auto bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-base"></i><span>${message}</span>`;
             container.appendChild(toast);
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 4500);
+            setTimeout(() => toast.remove(), 4500);
         }
 
-        document.getElementById('test-drive-form').addEventListener('submit', (e) => {
+        document.getElementById('appointment-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const select = document.getElementById('td-vehicle');
-            const carLabel = select.options[select.selectedIndex].text.split(' (')[0];
-            const date = document.getElementById('td-date').value;
-            const time = document.getElementById('td-time').value;
-
-            closeTestDriveModal();
+            const dept = document.getElementById('appt-type').value;
+            const target = dept === 'Service Bay'
+                ? (document.getElementById('service-notes').value || 'your vehicle')
+                : document.getElementById('td-vehicle').value;
+            closeAppointmentModal();
             e.target.reset();
-            showToast(`VIP Test Drive confirmed for the ${carLabel} on ${date} at ${time}.`, 'success');
+            showToast(`${dept} confirmed for ${target}! We will text your confirmation shortly.`);
         });
 
         document.getElementById('trade-in-form').addEventListener('submit', (e) => {
             e.preventDefault();
             e.target.reset();
-            showToast('Valuation request received! Your firm 7-day trade-in certificate has been emailed.', 'success');
+            showToast('Valuation certificate sent! Check your inbox for your 7-day firm offer.');
         });
 
         document.getElementById('footer-contact-form').addEventListener('submit', (e) => {
             e.preventDefault();
             e.target.reset();
-            showToast('Thank you! An Apex Motors concierge specialist will respond within 15 minutes.', 'success');
+            showToast('Message received! A Capece Auto advisor will reply shortly.');
         });
 
-        // ==========================================
-        // 6. MOBILE MENU & INITIALIZATION
-        // ==========================================
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        // Initialize on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            renderVehicles(vehicles);
-            calculateLoan();
-        });
+        // Initial Render
+        renderInventory(inventoryData);
+        updateCalculator();
     </script>
 </body>
 </html>

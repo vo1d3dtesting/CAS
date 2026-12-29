@@ -3,15 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CAS and Service | Pre-Owned Sales & Master Service</title>
-    <meta name="description" content="CAS Sales and Service — Hand-selected vehicles with transparent pricing and full-service automotive repair.">
+    <title>CAS Sales and Service | Pre-Owned Sales & Master Service</title>
+    <meta name="description" content="CAS Sales and Service — Hand-selected luxury, performance, and electric vehicles with transparent pricing and full-service automotive repair.">
     
     <!-- Open Graph / Social Preview -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="CAS Auto Sales and Service">
-    <meta property="og:description" content="Precision engineered vehicles, transparent upfront pricing, and master automotive service.">
-   
+    <meta property="og:title" content="CAS and Service">
+    <meta property="og:description" content="Hand Selected vehicles, transparent upfront pricing, and master automotive service.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M16 40a16 16 0 1 1 32 0' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M32 40l9-11' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='40' r='4' fill='%23ffffff'/%3E%3C/svg%3E">
+
     <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
             theme: {
@@ -36,7 +47,9 @@
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
 
-   
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
     <!-- Navigation Bar -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,4 +66,608 @@
                 </a>
 
                 <!-- Desktop Nav Links -->
-                <nav class="hidden lg:flex items-center gap-
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="#inventory" class="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors">Inventory</a>
+                    <a href="#service" class="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors">Service Center</a>
+                    <a href="#sell-trade" class="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors">Sell / Trade-In</a>
+                    <a href="#contact" class="text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors">Contact</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openAppointmentModal('Test Drive')" class="hidden sm:inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>Schedule Visit</span>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#inventory" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Inventory</a>
+            <a href="#service" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Service Center</a>
+            <a href="#sell-trade" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Sell / Trade-In</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Contact</a>
+            <div class="pt-2">
+                <button onclick="openAppointmentModal('Test Drive')" class="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-3.5 rounded-xl shadow-md">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span>Schedule Visit</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-slate-950 text-white overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=2000&q=80" 
+                onerror="this.src='https://placehold.co/1920x1080/0f172a/3b82f6?text=CAS+Auto+Sales+and+Service'"
+                alt="Luxury Sports Coupe in Showroom" 
+                class="w-full h-full object-cover object-center opacity-55 scale-105"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 lg:pt-24 lg:pb-32">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold uppercase tracking-wider mb-6">
+                    <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                    Sales & Master Service Facility
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
+                    Precision Engineered.<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Transparently Priced.</span>
+                </h1>
+                
+                    Discover hand-selected luxury, performance, and electric vehicles paired with our full-service automotive facility.
+                </p>
+            </div>
+
+          
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+    
+
+    <!-- Inventory Grid -->
+        <div id="inventory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+        <!-- Empty Search State -->
+        <div id="no-results" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400 text-2xl">
+                <i class="fa-solid fa-car-burst"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">No matching vehicles found</h3>
+            <p class="text-slate-600 mt-1 max-w-md mx-auto">Try adjusting your price cap, make, or body type filter to view our available showroom inventory.</p>
+            <button onclick="resetAllFilters()" class="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors cursor-pointer">
+                Show All Vehicles
+            </button>
+        </div>
+    </section>
+
+    <!-- Service Center Banner -->
+    <section id="service" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-slate-800 to-blue-950 rounded-3xl p-8 sm:p-12 border border-slate-700/80 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="max-w-2xl">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-wrench"></i> CAS Auto Service & Diagnostics
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Expert Maintenance, Brakes, Tires & Diagnostics</h2>
+                    <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                        From routine synthetic oil changes and brake service to European diagnostics, alignment, and performance upgrades—our ASE-certified technicians service all makes and models.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+                    <button onclick="openAppointmentModal('Service Bay')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-6 py-4 rounded-xl shadow-lg transition-colors cursor-pointer text-center">
+                        Book Service Appointment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Contact & Showroom Footer -->
+    <footer id="contact" class="bg-slate-950 text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
+                
+                <div class="lg:col-span-4 space-y-5">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-md">
+                            <i class="fa-solid fa-gauge-high text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-2xl font-extrabold tracking-tight text-white">CAS<span class="text-blue-500">Auto</span></span>
+                            <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-400 -mt-1">Sales and Service</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Curating the finest pre-owned performance, luxury, and electric vehicles—backed by our full-service automotive facility.
+                    </p>
+                    <div class="space-y-2.5 text-sm pt-2">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-blue-500 mt-1"></i>
+                            <span>740 Motorcar Way, Suite 100<br>Anytown, PA 19101</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-blue-500"></i>
+                            <a href="tel:+12155550194" class="hover:text-white transition-colors">(215) 555-0194</a>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-blue-500"></i>
+                            <a href="mailto:sales@CAS.com" class="hover:text-white transition-colors">sales@CAS.com</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <h3 class="text-white font-bold text-base uppercase tracking-wider mb-5">Sales & Service Hours</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex justify-between"><span>Mon – Fri (Sales):</span> <span class="text-white font-medium">9:00 AM – 8:00 PM</span></li>
+                        <li class="flex justify-between"><span>Mon – Fri (Service):</span> <span class="text-white font-medium">7:30 AM – 6:00 PM</span></li>
+                        <li class="flex justify-between"><span>Saturday:</span> <span class="text-white font-medium">9:00 AM – 6:00 PM</span></li>
+                        <li class="flex justify-between"><span>Sunday:</span> <span class="text-blue-400 font-medium">By Private Appt</span></li>
+                    </ul>
+                    <div class="mt-6 flex gap-3">
+                        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <h3 class="text-white font-bold text-base uppercase tracking-wider mb-5">Message Sales or Service</h3>
+                    <form id="footer-contact-form" class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" required placeholder="Your Name" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
+                            <input type="email" required placeholder="Email Address" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
+                        </div>
+                        <textarea rows="2" required placeholder="Ask about a specific vehicle or service appointment..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"></textarea>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-6 py-2.5 rounded-xl transition-colors cursor-pointer">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div class="mt-14 pt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 CAS Sales and Service LLC. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-slate-300">Privacy Policy</a>
+                    <a href="#" class="hover:text-slate-300">Terms of Sale</a>
+                    <a href="#" class="hover:text-slate-300">Service Warranty</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vehicle Details Modal -->
+    <div id="vehicle-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="relative h-64 sm:h-72 bg-slate-900">
+                <img id="modal-car-img" src="" alt="Vehicle" class="w-full h-full object-cover">
+                <button onclick="closeVehicleModal()" aria-label="Close modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-900/80 text-white hover:bg-slate-900 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="modal-car-badge" class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold uppercase tracking-wider"></span>
+            </div>
+            <div class="p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 id="modal-car-title" class="text-2xl font-extrabold text-slate-900"></h3>
+                        <p id="modal-car-trim" class="text-sm text-slate-500 font-medium"></p>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <div id="modal-car-price" class="text-2xl font-extrabold text-blue-600"></div>
+                        <div class="text-xs text-slate-500 font-semibold">Upfront Showroom Price</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 py-4 border-y border-slate-100 my-4 text-center">
+                    <div class="bg-slate-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-400 font-semibold">Mileage</div>
+                        <div id="modal-car-mileage" class="text-sm font-bold text-slate-800 mt-0.5"></div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-400 font-semibold">Powertrain</div>
+                        <div id="modal-car-engine" class="text-sm font-bold text-slate-800 mt-0.5"></div>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl">
+                        <div class="text-xs text-slate-400 font-semibold">Drivetrain</div>
+                        <div id="modal-car-drive" class="text-sm font-bold text-slate-800 mt-0.5"></div>
+                    </div>
+                </div>
+
+                <p id="modal-car-desc" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="modal-test-drive-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-5 rounded-xl transition-colors cursor-pointer">
+                        Book Test Drive
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Appointment Modal (Sales Test Drive or Service Bay) -->
+    <div id="appointment-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeAppointmentModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="text-blue-600 font-bold text-xs uppercase tracking-widest">CAS Sales and Service</span>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-1 mb-2">Schedule Your Visit</h3>
+            <p class="text-sm text-slate-600 mb-5">Book a private showroom test drive or reserve a service bay appointment.</p>
+
+            <form id="appointment-form" class="space-y-4">
+                <div>
+                    <label for="appt-type" class="block text-xs font-bold text-slate-700 mb-1">Department</label>
+                    <select id="appt-type" onchange="toggleApptFields()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <option value="Test Drive">Sales — Showroom Test Drive</option>
+                        <option value="Service Bay">Service — Maintenance / Repair</option>
+                    </select>
+                </div>
+                <div id="appt-vehicle-group">
+                    <label for="td-vehicle" class="block text-xs font-bold text-slate-700 mb-1">Select Vehicle</label>
+                    <select id="td-vehicle" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                        <option value="2024 Porsche 911 Carrera S">2024 Porsche 911 Carrera S</option>
+                        <option value="2025 BMW M3 Competition">2025 BMW M3 Competition</option>
+                        <option value="2024 Mercedes-Benz AMG GT 55">2024 Mercedes-Benz AMG GT 55</option>
+                        <option value="2024 Audi RS e-tron GT">2024 Audi RS e-tron GT</option>
+                        <option value="2025 Tesla Model S Plaid">2025 Tesla Model S Plaid</option>
+                        <option value="2024 Rivian R1S Adventure">2024 Rivian R1S Adventure</option>
+                    </select>
+                </div>
+                <div id="appt-service-group" class="hidden">
+                    <label for="service-notes" class="block text-xs font-bold text-slate-700 mb-1">Vehicle & Service Needed</label>
+                    <input type="text" id="service-notes" placeholder="e.g. 2021 Audi Q5 — Oil Service & Brake Check" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="td-date" class="block text-xs font-bold text-slate-700 mb-1">Preferred Date</label>
+                        <input type="date" id="td-date" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    </div>
+                    <div>
+                        <label for="td-time" class="block text-xs font-bold text-slate-700 mb-1">Preferred Time</label>
+                        <select id="td-time" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            <option>9:00 AM</option>
+                            <option>11:30 AM</option>
+                            <option>2:00 PM</option>
+                            <option>4:30 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="td-name" class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                    <input type="text" id="td-name" required placeholder="Alex Morgan" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                </div>
+                <div>
+                    <label for="td-phone" class="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
+                    <input type="tel" id="td-phone" required placeholder="(215) 555-0148" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-colors cursor-pointer">
+                    Confirm Appointment
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Interactive Application Script -->
+    <script>
+        const inventoryData = [
+            {
+                id: 1,
+                year: 2024,
+                make: 'Porsche',
+                model: '911 Carrera S',
+                trim: 'Sport Chrono • PASM • Guards Red',
+                body: 'Coupe',
+                price: 134900,
+                mileage: '4,820 mi',
+                engine: '3.0L Twin-Turbo H6',
+                drive: 'RWD',
+                badge: '1-Owner',
+                image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80',
+                description: 'Immaculate 1-owner 992 Carrera S finished in Guards Red over Black Leather. Equipped with Sport Chrono Package, Sport Exhaust, and Front Axle Lift.'
+            },
+            {
+                id: 2,
+                year: 2025,
+                make: 'BMW',
+                model: 'M3 Competition',
+                trim: 'xDrive • Carbon Bucket Seats',
+                body: 'Sedan',
+                price: 84500,
+                mileage: '6,150 mi',
+                engine: '3.0L M TwinPower I6',
+                drive: 'AWD',
+                badge: 'Low Mileage',
+                image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=80',
+                description: 'Finished in Isle of Man Green with Kyalami Orange M Carbon bucket seats, Executive Package, and M Carbon exterior trim.'
+            },
+            {
+                id: 3,
+                year: 2024,
+                make: 'Mercedes-Benz',
+                model: 'AMG GT 55',
+                trim: '4MATIC+ • Performance Exhaust',
+                body: 'Coupe',
+                price: 128900,
+                mileage: '3,410 mi',
+                engine: '4.0L Handcrafted V8 Biturbo',
+                drive: 'AWD',
+                badge: 'Showroom Mint',
+                image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=80',
+                description: 'Handcrafted AMG 4.0L V8 biturbo power paired with rear-axle steering, Burmester 3D surround sound, and AMG Night Package.'
+            },
+            {
+                id: 4,
+                year: 2024,
+                make: 'Audi',
+                model: 'RS e-tron GT',
+                trim: 'Carbon Roof • Year One Package',
+                body: 'Electric',
+                price: 79900,
+                mileage: '8,900 mi',
+                engine: '637 HP Dual-Motor EV',
+                drive: 'quattro AWD',
+                badge: 'EV Tax Eligible',
+                image: 'https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=1000&q=80',
+                description: '800-volt fast-charging grand tourer featuring matte carbon fiber roof, ceramic brakes, and Bang & Olufsen 3D sound.'
+            },
+            {
+                id: 5,
+                year: 2025,
+                make: 'Tesla',
+                model: 'Model S Plaid',
+                trim: '1,020 HP • Track Pack Brakes',
+                body: 'Electric',
+                price: 74900,
+                mileage: '5,200 mi',
+                engine: 'Tri-Motor All-Wheel Drive',
+                drive: 'AWD',
+                badge: 'Clean CARFAX',
+                image: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1000&q=80',
+                description: 'Ultra Red exterior with Cream interior, 21-inch Arachnid wheels, Full Self-Driving capability included, and full factory battery warranty.'
+            },
+            {
+                id: 6,
+                year: 2024,
+                make: 'Rivian',
+                model: 'R1S Adventure',
+                trim: 'Quad-Motor • Large Battery Pack',
+                body: 'SUV',
+                price: 76500,
+                mileage: '9,400 mi',
+                engine: '835 HP Quad-Motor EV',
+                drive: 'Quad AWD',
+                badge: '7-Passenger',
+                image: 'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=80',
+                description: 'Adventure-ready 3-row electric SUV in Forest Green with Ocean Coast ash wood interior, reinforced underbody shield, and air suspension.'
+            }
+        ];
+
+        const formatCurrency = (num) => '$' + Math.round(num).toLocaleString('en-US');
+
+        function renderInventory(vehicles) {
+            const grid = document.getElementById('inventory-grid');
+            const noResults = document.getElementById('no-results');
+            grid.innerHTML = '';
+
+            if (vehicles.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            }
+            noResults.classList.add('hidden');
+
+            vehicles.forEach(car => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group';
+                card.innerHTML = `
+                    <div class="relative h-56 overflow-hidden bg-slate-900">
+                        <img src="${car.image}" alt="${car.year} ${car.make} ${car.model}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-white text-xs font-bold">
+                            ${car.badge}
+                        </span>
+                        <span class="absolute bottom-3.5 right-3.5 px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">
+                            ${car.body}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-blue-600 uppercase tracking-wider">${car.year} • ${car.make}</div>
+                            <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">${car.model}</h3>
+                            <p class="text-xs text-slate-500 mt-1">${car.trim}</p>
+
+                            <div class="flex items-center gap-4 mt-4 pt-4 border-t border-slate-100 text-xs font-semibold text-slate-600">
+                                <span><i class="fa-solid fa-road text-slate-400 mr-1"></i> ${car.mileage}</span>
+                                <span><i class="fa-solid fa-gear text-slate-400 mr-1"></i> ${car.drive}</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <div>
+                                <div class="text-2xl font-extrabold text-slate-900">${formatCurrency(car.price)}</div>
+                                <div class="text-xs text-slate-500 font-medium">Upfront Price</div>
+                            </div>
+                            <button onclick="openVehicleModal(${car.id})" class="bg-slate-900 hover:bg-blue-600 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterVehicles() {
+            const make = document.getElementById('search-make').value;
+            const keyword = document.getElementById('search-model').value.trim().toLowerCase();
+            const maxPrice = document.getElementById('search-price').value;
+            const body = document.getElementById('search-body').value;
+
+            const isFiltered = make !== 'all' || keyword !== '' || maxPrice !== 'all' || body !== 'all';
+            document.getElementById('reset-filters-btn').classList.toggle('hidden', !isFiltered);
+
+            const filtered = inventoryData.filter(car => {
+                const matchMake = make === 'all' || car.make === make;
+                const matchKeyword = !keyword || `${car.year} ${car.make} ${car.model} ${car.trim}`.toLowerCase().includes(keyword);
+                const matchPrice = maxPrice === 'all' || car.price <= Number(maxPrice);
+                const matchBody = body === 'all' || car.body === body;
+                return matchMake && matchKeyword && matchPrice && matchBody;
+            });
+
+            renderInventory(filtered);
+        }
+
+        function resetAllFilters() {
+            document.getElementById('search-make').value = 'all';
+            document.getElementById('search-model').value = '';
+            document.getElementById('search-price').value = 'all';
+            document.getElementById('search-body').value = 'all';
+            document.querySelectorAll('.filter-pill').forEach(p => {
+                p.classList.remove('bg-slate-900', 'text-white');
+                p.classList.add('bg-white', 'text-slate-700');
+            });
+            const allPill = document.querySelector('.filter-pill[data-filter="all"]');
+            if (allPill) {
+                allPill.classList.add('bg-slate-900', 'text-white');
+                allPill.classList.remove('bg-white', 'text-slate-700');
+            }
+            filterVehicles();
+        }
+
+        document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            filterVehicles();
+            document.getElementById('inventory').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                document.querySelectorAll('.filter-pill').forEach(p => {
+                    p.classList.remove('bg-slate-900', 'text-white');
+                    p.classList.add('bg-white', 'text-slate-700');
+                });
+                pill.classList.add('bg-slate-900', 'text-white');
+                pill.classList.remove('bg-white', 'text-slate-700');
+
+                document.getElementById('search-body').value = pill.dataset.filter;
+                filterVehicles();
+            });
+        });
+
+        function openVehicleModal(carId) {
+            const car = inventoryData.find(c => c.id === carId);
+            if (!car) return;
+
+            document.getElementById('modal-car-img').src = car.image;
+            document.getElementById('modal-car-badge').textContent = car.badge;
+            document.getElementById('modal-car-title').textContent = `${car.year} ${car.make} ${car.model}`;
+            document.getElementById('modal-car-trim').textContent = car.trim;
+            document.getElementById('modal-car-price').textContent = formatCurrency(car.price);
+            document.getElementById('modal-car-mileage').textContent = car.mileage;
+            document.getElementById('modal-car-engine').textContent = car.engine;
+            document.getElementById('modal-car-drive').textContent = car.drive;
+            document.getElementById('modal-car-desc').textContent = car.description;
+
+            document.getElementById('modal-test-drive-btn').onclick = () => {
+                closeVehicleModal();
+                openAppointmentModal('Test Drive', `${car.year} ${car.make} ${car.model}`);
+            };
+
+            const modal = document.getElementById('vehicle-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeVehicleModal() {
+            const modal = document.getElementById('vehicle-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleApptFields() {
+            const type = document.getElementById('appt-type').value;
+            const isService = type === 'Service Bay';
+            document.getElementById('appt-vehicle-group').classList.toggle('hidden', isService);
+            document.getElementById('appt-service-group').classList.toggle('hidden', !isService);
+        }
+
+        function openAppointmentModal(dept = 'Test Drive', selectedCar = '') {
+            document.getElementById('appt-type').value = dept;
+            toggleApptFields();
+
+            if (selectedCar) {
+                const select = document.getElementById('td-vehicle');
+                for (let opt of select.options) {
+                    if (opt.value.includes(selectedCar)) {
+                        select.value = opt.value;
+                        break;
+                    }
+                }
+            }
+            const modal = document.getElementById('appointment-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAppointmentModal() {
+            const modal = document.getElementById('appointment-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4500);
+        }
+
+        document.getElementById('appointment-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const dept = document.getElementById('appt-type').value;
+            const target = dept === 'Service Bay'
+                ? (document.getElementById('service-notes').value || 'your vehicle')
+                : document.getElementById('td-vehicle').value;
+            closeAppointmentModal();
+            e.target.reset();
+            showToast(`${dept} confirmed for ${target}! We will text your confirmation shortly.`);
+        });
+
+        document.getElementById('trade-in-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Valuation certificate sent! Check your inbox for your 7-day firm offer.');
+        });
+
+        document.getElementById('footer-contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Message received! A CAS Auto advisor will reply shortly.');
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Initial Render
+        renderInventory(inventoryData);
+    </script>
+</body>
+</html>
